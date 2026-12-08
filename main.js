@@ -46,6 +46,7 @@ function createWindow() {
 
   mainWindow = new BrowserWindow({
     title: '',
+    icon: path.join(__dirname, 'assets', 'icon.png'),
     x,
     y,
     width: winW,
@@ -70,7 +71,10 @@ function createWindow() {
 
 function createTray() {
   try {
-    const icon = nativeImage.createEmpty();
+    const iconPath = path.join(__dirname, 'assets', 'icon.png');
+    const icon = fs.existsSync(iconPath)
+      ? nativeImage.createFromPath(iconPath).resize({ width: 16, height: 16 })
+      : nativeImage.createEmpty();
     tray = new Tray(icon);
     tray.setToolTip('Flip-Cat (F-01) 机械翻页钟 & 摸鱼仪表盘');
     const sendCmd = (cmd) => mainWindow && mainWindow.webContents.send('demo-command', cmd);
