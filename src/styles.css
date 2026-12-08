@@ -1,0 +1,457 @@
+:root,
+html[data-theme="obsidian"] {
+  --body-bg: linear-gradient(168deg, #272a33 0%, #181b22 54%, #101217 100%);
+  --body-border: rgba(255, 255, 255, 0.14);
+  --body-edge: rgba(0, 0, 0, 0.75);
+  --text-main: #f3f5fa;
+  --text-sub: #949eb2;
+  --badge-bg: #f97316;
+  --badge-fg: #14100c;
+  --bay-bg: #0c0e13;
+  --card-top: linear-gradient(180deg, #232732 0%, #1b1f29 100%);
+  --card-fg: #f8fafc;
+  --tab-bg: #1e212a;
+  --tab-fg: #a1abbe;
+  --screw-bg: radial-gradient(circle at 35% 35%, #5c6372, #22252d);
+  --gear-opacity: 0;
+}
+
+html[data-theme="cream"] {
+  --body-bg: linear-gradient(168deg, #f3efe4 0%, #e5dfd0 52%, #d8d1c0 100%);
+  --body-border: rgba(255, 253, 246, 0.9);
+  --body-edge: rgba(112, 102, 84, 0.34);
+  --text-main: #2a251f;
+  --text-sub: #746a5c;
+  --badge-bg: #eb5e28;
+  --badge-fg: #fffaf5;
+  --bay-bg: #14161b;
+  --card-top: linear-gradient(180deg, #272a33 0%, #1d2028 100%);
+  --card-fg: #faf7f0;
+  --tab-bg: #dbd4c4;
+  --tab-fg: #524a3f;
+  --screw-bg: radial-gradient(circle at 35% 35%, #f5f2ea, #b6ae9d);
+  --gear-opacity: 0;
+}
+
+html[data-theme="clear"] {
+  --body-bg: linear-gradient(165deg, rgba(240, 246, 254, 0.78) 0%, rgba(218, 229, 244, 0.7) 55%, rgba(200, 215, 234, 0.74) 100%);
+  --body-border: rgba(255, 255, 255, 0.94);
+  --body-edge: rgba(88, 108, 138, 0.34);
+  --text-main: #1b2434;
+  --text-sub: #4f5f78;
+  --badge-bg: #2563eb;
+  --badge-fg: #ffffff;
+  --bay-bg: rgba(15, 20, 30, 0.92);
+  --card-top: linear-gradient(180deg, #1f2636 0%, #161c28 100%);
+  --card-fg: #f1f5f9;
+  --tab-bg: rgba(255, 255, 255, 0.65);
+  --tab-fg: #3b4b64;
+  --screw-bg: radial-gradient(circle at 35% 35%, #ffffff, #9fb0c7);
+  --gear-opacity: 1;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  font-family: "Segoe UI Variable Display", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+}
+
+.stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.hidden { display: none !important; }
+
+.clock-body {
+  position: relative;
+  width: 392px;
+  padding: 16px 18px 16px;
+  border-radius: 24px;
+  background: var(--body-bg);
+  border: 1.5px solid var(--body-border);
+  box-shadow:
+    0 20px 42px rgba(10, 14, 24, 0.34),
+    0 6px 14px rgba(10, 14, 24, 0.18),
+    inset 0 2px 2px var(--body-border),
+    inset 0 -4px 8px var(--body-edge);
+  overflow: hidden;
+}
+
+/* Internal gears for CLEAR edition */
+.internal-gears {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--gear-opacity);
+  transition: opacity 260ms ease;
+}
+
+.gear {
+  position: absolute;
+  fill: rgba(37, 99, 235, 0.18);
+  stroke: rgba(37, 99, 235, 0.45);
+  stroke-width: 2;
+}
+.gear-hole { fill: rgba(242, 247, 255, 0.72); }
+.gear-lg { width: 132px; height: 132px; right: -24px; top: 14px; animation: spinCW 22s linear infinite; }
+.gear-sm { width: 82px; height: 82px; left: -16px; bottom: 18px; animation: spinCCW 14s linear infinite; }
+
+@keyframes spinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes spinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
+.screw {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--screw-bg);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.38), 0 1px 0 rgba(255, 255, 255, 0.35);
+  z-index: 2;
+}
+.screw::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 4px;
+  width: 5px;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.48);
+  transform: rotate(35deg);
+}
+.screw.tl { top: 8px; left: 8px; }
+.screw.tr { top: 8px; right: 8px; }
+.screw.bl { bottom: 8px; left: 8px; }
+.screw.br { bottom: 8px; right: 8px; }
+
+.top-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  cursor: grab;
+}
+.top-row:active { cursor: grabbing; }
+
+.left-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.metal-knob {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.24);
+  background: conic-gradient(from 0deg, #f7f8fa, #c2c6cf, #f3f4f6, #adb3be, #f7f8fa);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.28), inset 0 1px 1px #ffffff;
+  cursor: pointer;
+  position: relative;
+  transition: transform 280ms cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+.knob-dot {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #eb5e28;
+}
+
+.model-code {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-main);
+}
+
+.theme-badge {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--badge-bg);
+  color: var(--badge-fg);
+}
+
+.right-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mini-hw-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: none;
+  background: rgba(128, 128, 128, 0.14);
+  color: var(--text-sub);
+  font-size: 11.5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mini-hw-btn:hover { background: rgba(128, 128, 128, 0.25); color: var(--text-main); }
+
+/* ==================== MECHANICAL FLIP BAY ==================== */
+.flip-bay {
+  position: relative;
+  z-index: 2;
+  background: var(--bay-bg);
+  border-radius: 15px;
+  padding: 12px 14px 13px;
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.18);
+  margin-bottom: 12px;
+}
+
+.bay-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 10.5px;
+  margin-bottom: 10px;
+}
+
+.bay-tag {
+  color: #34d399;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+.bay-tag.mode-offwork { color: #fb923c; }
+.bay-tag.mode-salary { color: #fbbf24; }
+
+.bay-sub {
+  color: #94a3b8;
+}
+
+.flip-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.flip-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.flip-card {
+  position: relative;
+  width: 96px;
+  height: 82px;
+  border-radius: 11px;
+  background: var(--card-top);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  perspective: 320px;
+}
+
+.flip-card.flipping {
+  animation: flapDrop 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes flapDrop {
+  0% { transform: perspective(320px) rotateX(-24deg); filter: brightness(1.18); }
+  100% { transform: perspective(320px) rotateX(0deg); filter: brightness(1); }
+}
+
+.flip-val {
+  font-family: "Cascadia Code", "Segoe UI Variable Display", monospace;
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--card-fg);
+  line-height: 1;
+}
+
+.flip-val.compact {
+  font-size: 36px;
+}
+
+.hinge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  background: rgba(0, 0, 0, 0.72);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.hinge::before,
+.hinge::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  width: 4px;
+  height: 10px;
+  border-radius: 2px;
+  background: #475569;
+}
+.hinge::before { left: 3px; }
+.hinge::after { right: 3px; }
+
+.unit-lbl {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  color: #64748b;
+}
+
+.flip-sep {
+  font-family: "Cascadia Code", monospace;
+  font-size: 32px;
+  font-weight: 800;
+  color: #64748b;
+  margin-bottom: 18px;
+}
+
+/* Progress gauge */
+.gauge-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.gauge-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.gauge-pct {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.gauge-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+
+.gauge-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f97316, #fbbf24);
+  transition: width 320ms ease;
+}
+
+/* Mode switch physical keys */
+.mode-deck {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.mech-tab {
+  height: 35px;
+  border-radius: 9px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background: var(--tab-bg);
+  color: var(--tab-fg);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: transform 80ms ease, background 160ms ease, color 160ms ease;
+}
+
+.mech-tab:active { transform: translateY(2px); }
+
+.mech-tab.active {
+  background: linear-gradient(180deg, #ff7a38 0%, #e5531a 100%);
+  color: #fffaf5;
+  border-color: rgba(255, 160, 110, 0.45);
+  box-shadow:
+    0 3px 0 #a8380e,
+    0 5px 14px rgba(229, 83, 26, 0.42),
+    inset 0 1px 1px rgba(255, 224, 196, 0.6);
+}
+
+/* Inline settings drawer */
+.config-panel {
+  position: relative;
+  z-index: 3;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: rgba(15, 20, 30, 0.9);
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cfg-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+}
+
+.cfg-row input {
+  flex: 1;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  padding: 0 7px;
+  font-size: 12px;
+  user-select: text;
+}
+
+.cfg-save {
+  height: 26px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: none;
+  background: #f97316;
+  color: #fff;
+  font-weight: 700;
+  font-size: 11.5px;
+  cursor: pointer;
+}

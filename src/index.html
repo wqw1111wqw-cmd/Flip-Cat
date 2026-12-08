@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <title></title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="stage">
+    <div id="clockBody" class="clock-body">
+      <!-- Internal gears visible in CLEAR explorer edition -->
+      <div class="internal-gears" aria-hidden="true">
+        <svg class="gear gear-lg" viewBox="0 0 100 100">
+          <path d="M44 6h12l3 10a34 34 0 0 1 9 4l9-6 8 8-6 9a34 34 0 0 1 4 9l10 3v12l-10 3a34 34 0 0 1-4 9l6 9-8 8-9-6a34 34 0 0 1-9 4l-3 10H44l-3-10a34 34 0 0 1-9-4l-9 6-8-8 6-9a34 34 0 0 1-4-9L7 56V44l10-3a34 34 0 0 1 4-9l-6-9 8-8 9 6a34 34 0 0 1 9-4z"/>
+          <circle cx="50" cy="50" r="18" class="gear-hole"/>
+        </svg>
+        <svg class="gear gear-sm" viewBox="0 0 100 100">
+          <path d="M43 8h14l3 11a30 30 0 0 1 8 4l10-6 9 9-6 10a30 30 0 0 1 4 8l11 3v14l-11 3a30 30 0 0 1-4 8l6 10-9 9-10-6a30 30 0 0 1-8 4l-3 11H43l-3-11a30 30 0 0 1-8-4l-10 6-9-9 6-10a30 30 0 0 1-4-8L4 61V47l11-3a30 30 0 0 1 4-8l-6-10 9-9 10 6a30 30 0 0 1 8-4z"/>
+          <circle cx="50" cy="50" r="16" class="gear-hole"/>
+        </svg>
+      </div>
+
+      <span class="screw tl"></span>
+      <span class="screw tr"></span>
+      <span class="screw bl"></span>
+      <span class="screw br"></span>
+
+      <!-- Top Draggable Bar -->
+      <div id="dragHandle" class="top-row">
+        <div class="left-ctrl">
+          <button id="btnThemeKnob" class="metal-knob" title="旋转切换机身：曜石黑 / 奶油白 / 透明探索版">
+            <span class="knob-dot"></span>
+          </button>
+          <span class="model-code">F-01</span>
+          <span id="themeBadge" class="theme-badge">OBSIDIAN</span>
+        </div>
+        <div class="right-ctrl">
+          <button id="btnConfig" class="mini-hw-btn" title="设置上下班时间与月薪">⚙</button>
+          <button id="btnSound" class="mini-hw-btn" title="开关机械翻页声">🔊</button>
+          <button id="btnQuit" class="mini-hw-btn" title="关闭">✕</button>
+        </div>
+      </div>
+
+      <!-- MECHANICAL FLIP DISPLAY BAY -->
+      <div class="flip-bay">
+        <div class="bay-header">
+          <span id="bayTag" class="bay-tag">● REALTIME CLOCK</span>
+          <span id="baySub" class="bay-sub">2026-12-08 周二</span>
+        </div>
+
+        <!-- 3-Pair Flip Cards (HH : MM : SS or ¥ XXX . XX) -->
+        <div class="flip-row">
+          <div class="flip-unit">
+            <div id="card0" class="flip-card"><span class="flip-val">16</span><div class="hinge"></div></div>
+            <span id="lbl0" class="unit-lbl">HRS</span>
+          </div>
+          <span id="sep0" class="flip-sep">:</span>
+          <div class="flip-unit">
+            <div id="card1" class="flip-card"><span class="flip-val">08</span><div class="hinge"></div></div>
+            <span id="lbl1" class="unit-lbl">MIN</span>
+          </div>
+          <span id="sep1" class="flip-sep">:</span>
+          <div class="flip-unit">
+            <div id="card2" class="flip-card"><span class="flip-val">42</span><div class="hinge"></div></div>
+            <span id="lbl2" class="unit-lbl">SEC</span>
+          </div>
+        </div>
+
+        <!-- Progress Gauge (Visible for Off-Work & Salary modes) -->
+        <div class="gauge-row">
+          <div class="gauge-meta">
+            <span id="gaugeLeft">今日进度</span>
+            <span id="gaugeRight" class="gauge-pct">78.4%</span>
+          </div>
+          <div class="gauge-track">
+            <div id="gaugeFill" class="gauge-fill" style="width: 78%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Physical Mode Switch Keys -->
+      <div class="mode-deck">
+        <button class="mech-tab active" data-mode="clock">机械时钟</button>
+        <button class="mech-tab" data-mode="offwork">下班倒计时</button>
+        <button class="mech-tab" data-mode="salary">今日薪资</button>
+      </div>
+
+      <!-- Inline Compact Settings Popover -->
+      <div id="configPanel" class="config-panel hidden">
+        <div class="cfg-row">
+          <label>上班</label><input id="inpStart" type="time" value="09:00" />
+          <label>下班</label><input id="inpEnd" type="time" value="18:00" />
+        </div>
+        <div class="cfg-row">
+          <label>月薪(¥)</label><input id="inpSalary" type="number" min="1000" max="999999" step="500" value="15000" />
+          <button id="btnSaveCfg" class="cfg-save">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="sound.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
