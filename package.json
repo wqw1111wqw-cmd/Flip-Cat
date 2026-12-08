@@ -1,0 +1,12 @@
+{
+  "name": "flip-cat",
+  "version": "1.0.0",
+  "description": "Flip-Cat (F-01) — Tactile Mechanical Flip Clock & Off-Work / Salary Dashboard for Windows",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^35.0.0"
+  }
+}
